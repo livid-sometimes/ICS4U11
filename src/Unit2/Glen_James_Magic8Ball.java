@@ -6,11 +6,10 @@ import java.util.Scanner;
 import static java.lang.Thread.sleep;
 
 /**
- * Glen_James_Magic8Ball.java
- * Description: Just like the toy, it gives responses per 'shake' some positive, some negative, some neutral. Asks the user
- * if they want to 'shake' again.
+ * Glen_James_UserInfoSystem.java
+ * Description: Manages user registrations, generates secure logins, validates passwords, and handles email updates using local text files and 2D arrays.
  * Name: James Glen
- * Date: October 6, 2026
+ * Date: October 14, 2026
  */
 
 // READ THE NOTES IF CONFUSED ABOUT WHY THERE'S COLORS. //

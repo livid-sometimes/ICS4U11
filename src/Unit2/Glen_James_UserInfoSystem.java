@@ -1,11 +1,19 @@
-package Unit2;
-
 import java.io.*;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
 import static java.lang.Thread.sleep;
+
+/**
+ * Glen_James_UserInfoSystem.java
+ *
+ * Description: Manages user registrations, generates secure logins, validates passwords, and handles email updates using local text files and 2D arrays.
+ *
+ * Name: James Glen
+ *
+ * Date: October 14, 2026
+ */
 
 public class Glen_James_UserInfoSystem {
 
@@ -15,9 +23,9 @@ public class Glen_James_UserInfoSystem {
      * Description: Edits the email address of a selected user after verifying their credentials.
      * Precondition: data must contain valid 2D arrays for userInfo and userData.
      * PostCondition: The user's email is updated in memory and rewritten to the userInfo file.
+     *
      * @param data An ArrayList containing the user info and login data 2D arrays.
      */
-
     public static void editEmails(ArrayList<String[][]> data){
 
         if (data.size() == 0) {
@@ -81,7 +89,6 @@ public class Glen_James_UserInfoSystem {
             return;
         }
 
-
         sInfo.close();
 
         // then we set the frWriter to not append, so it just wipes everything.
@@ -123,13 +130,12 @@ public class Glen_James_UserInfoSystem {
 
         // then we update the files //
         for (int i = 0; i < userInfo.length; i++) {
-                pw.print(userInfo[i][0] + ", ");
-                pw.print(userInfo[i][1] + ", ");
-                pw.print(userInfo[i][2]);
+            pw.print(userInfo[i][0] + ", ");
+            pw.print(userInfo[i][1] + ", ");
+            pw.print(userInfo[i][2]);
 
-                pw.println();
+            pw.println();
         }
-
 
         pw.close();
     }
@@ -139,7 +145,6 @@ public class Glen_James_UserInfoSystem {
      * Precondition: userInfo.txt must exist and contain user records.
      * PostCondition: Displays formatted user details to the standard output.
      */
-
     public static void displayUsers() {
         for (int i = 0; i < 10; i++) {
             System.out.println();
@@ -183,12 +188,14 @@ public class Glen_James_UserInfoSystem {
 
     /**
      * Description: Reads user and login files into separate 2D arrays and packages them into an ArrayList.
+     *
      * Precondition: userInfo.txt and userData.txt must exist and be properly formatted.
+     *
      * PostCondition: Returns an ArrayList containing the parsed userInfo and userData 2D arrays.
+     *
      * @return An ArrayList of 2D String arrays representing user data, or null if a file error occurs.
      */
-
-    public static ArrayList<String[][]> addEmail() {
+    public static ArrayList<String[][]> TwoDArrayConversion() {
         int lineCount = 0;
 
         FileReader frInfo = null;
@@ -198,8 +205,6 @@ public class Glen_James_UserInfoSystem {
         Scanner sData = null;
 
         ArrayList<String[][]> data = new ArrayList<>();
-
-        boolean isDoneAdding = false;
 
         try {
             frInfo = new FileReader("userInfo.txt");
@@ -216,6 +221,12 @@ public class Glen_James_UserInfoSystem {
         while (sInfo.hasNextLine()) { // checks how many users are there.
             sInfo.nextLine();
             lineCount++;
+        }
+
+        if (lineCount == 0) {
+            sInfo.close();
+            sData.close();
+            return data;
         }
 
         try {
@@ -238,39 +249,18 @@ public class Glen_James_UserInfoSystem {
             String infoLine = sInfo.nextLine();
             String dataLine = sData.nextLine();
 
-            // userInfo
-            // [0] -> Name
-            // [1] -> B-Date
-            // [2] -> Email
+            int infoLineFirstComma = infoLine.indexOf(",");
+            int infoLineSecondComma = infoLine.indexOf(",", infoLineFirstComma + 1);
 
-            // userLogin
-            // [0] -> Username
-            // [1] -> Password
-
-            // find where the comma takes place
-            int infoLineFirstComma = infoLine.indexOf(","); // for the first separation
-            int infoLineSecondComma = infoLine.indexOf(",", infoLineFirstComma + 1); // for the second separation
-
-            int commaData = dataLine.indexOf(","); // returns an index based on the String
+            int commaData = dataLine.indexOf(",");
 
             userInfo[i][0] = infoLine.substring(0, infoLineFirstComma);
-            userInfo[i][1] = infoLine.substring(infoLineFirstComma + 2, infoLineSecondComma); // removes the space from the formatting
+            userInfo[i][1] = infoLine.substring(infoLineFirstComma + 2, infoLineSecondComma);
             userInfo[i][2] = infoLine.substring(infoLineSecondComma + 2);
 
             userLogin[i][0] = dataLine.substring(0, commaData);
-            userLogin[i][1] = dataLine.substring(commaData + 2); // removes the space from the formatting
+            userLogin[i][1] = dataLine.substring(commaData + 2);
         }
-
-        System.out.println("═══════════════════════════════════════════════════════════════════════════════════");
-        System.out.println("Profile Created!");
-        System.out.println("═══════════════════════════════════════════════════════════════════════════════════");
-
-        // add them to the data array list //
-
-        /*
-            data.get(0) -> userInfo
-            data.get(1) -> userLogin
-        */
 
         data.add(userInfo);
         data.add(userLogin);
@@ -285,7 +275,6 @@ public class Glen_James_UserInfoSystem {
      * @param login The username string associated with the new password.
      * @return The validated password string.
      */
-
     public static String createPassword(String login) {
         Scanner s = new Scanner(System.in);
 
@@ -377,6 +366,12 @@ public class Glen_James_UserInfoSystem {
         return password;
     }
 
+    /**
+     * Description: Prompts the user for personal details and birthdate, generates a secure login, and saves userInfo.
+     * Precondition: User inputs valid names and an 8-digit birthdate (MMDDYYYY).
+     * PostCondition: User info is written to userInfo.txt and a generated login string is returned.
+     * @return The generated lowercase login string.
+     */
     public static String doLogin() {
         for (int i = 0; i < 10; i++) {
             System.out.println();
@@ -391,8 +386,6 @@ public class Glen_James_UserInfoSystem {
                         "\u001b[38;2;14;165;233m                                                                                                     \n" +
                         "\u001b[38;2;6;182;212m                                                                                                     \u001b[0m"
         );
-
-
 
         Scanner s = new Scanner(System.in);
 
@@ -465,7 +458,6 @@ public class Glen_James_UserInfoSystem {
             }
         }
 
-
         // try until we get a valid birthday //
         while (!isValidBirth) {
             System.out.println("What is your birth date? (use MMDDYYYY)");
@@ -485,7 +477,7 @@ public class Glen_James_UserInfoSystem {
         email = s.nextLine();
 
         // emails are usually lower case
-        email.toLowerCase();
+        email = email.toLowerCase();
 
         // NOW, write it to the new userInfo.txt
         PrintWriter pw = new PrintWriter(fw);
@@ -524,20 +516,19 @@ public class Glen_James_UserInfoSystem {
      * Description: Validates whether a given name meets length and formatting requirements (no spaces, min length 4).
      * Precondition: name string must not be null.
      * PostCondition: Returns true if the name is valid, false otherwise.
+     *
      * @param name The name string to validate.
      * @return boolean indicating if it's valid
      */
-
     public static boolean validateName(String name) {
         // NOTE: min name length is 4 //
         if (name.length() < 4) {
-            System.out.println("not valid");
+            System.out.println("NAME IS TOO SHORT.");
             return false;
         }
 
         for (int i = 0; i < name.length(); i++) {
             if (name.charAt(i) == ' ') {
-                System.out.println("has space");
                 return false;
             }
         }
@@ -547,12 +538,14 @@ public class Glen_James_UserInfoSystem {
 
     /**
      * Description: Validates whether a birthdate string represents a real date in MMDDYYYY format.
+     *
      * Precondition: birthDate string must be numeric and 8 characters long.
+     *
      * PostCondition: Returns true if the date is a valid calendar date up to the maximum allowed year, false otherwise.
+     *
      * @param birthDate The birthdate string in MMDDYYYY format.
      * @return boolean indicating if it's valid.
      */
-
     public static boolean validateBirth(String birthDate) {
         // see if it's a valid int //
         try {
@@ -626,20 +619,14 @@ public class Glen_James_UserInfoSystem {
 
         ArrayList<String[][]> data = new ArrayList<>();
 
-        Scanner s = new Scanner(System.in);
+        File infoFile = new File("userInfo.txt");
+        File loginFile = new File("userLogin.txt");
 
-
-        /*
-            On startup, wipe the old userInfo.txt and userLogin.txt
-        */
-
-        try {
-            new FileWriter("userInfo.txt", false);
-            new FileWriter("userLogin.txt", false);
-        } catch (IOException e) {
-            System.out.println("Failed to wipe, are you sure these file exist?");
+        if (infoFile.exists() && loginFile.exists() && infoFile.length() > 0) {
+            data = TwoDArrayConversion(); // if the files exists, convert the 2d arrays into a txt file
         }
 
+        Scanner s = new Scanner(System.in);
 
         while (!isDone) {
             try {
@@ -659,28 +646,20 @@ public class Glen_James_UserInfoSystem {
                     case 1:
                         login = doLogin();
                         createPassword(login);
-                        data = addEmail();
-
+                        data = TwoDArrayConversion();
                         break;
                     case 2:
                         displayUsers();
-
                         break;
                     case 3:
                         editEmails(data);
-
                         break;
-
                     case 4:
-
                         for (int i = 0; i < 10; i++) {
                             System.out.println();
                         }
-
                         System.out.println("This Program was made by: ");
-
                         sleep(400);
-
                         System.out.println(
                                 "\u001B[38;2;255;30;30m▄▄▄██▀▀▀▄▄▄       ███▄ ▄███▓▓█████   ██████      ▄████  ██▓    ▓█████  ███▄    █ \n" +
                                         "\u001B[38;2;230;20;20m   ▒██  ▒████▄    ▓██▒▀█▀ ██▒▓█   ▀ ▒██    ▒     ██▒ ▀█▒▓██▒    ▓█   ▀  ██ ▀█   █ \n" +
@@ -692,11 +671,10 @@ public class Glen_James_UserInfoSystem {
                                         "\u001B[38;2;75;0;0m ░ ░ ░    ░   ▒   ░      ░      ░   ░  ░  ░     ░ ░   ░   ░ ░      ░      ░   ░ ░ \n" +
                                         "\u001B[38;2;50;0;0m ░   ░        ░  ░       ░      ░  ░      ░           ░     ░  ░   ░  ░         ░ \u001B[0m"
                         );
-
                         isDone = true;
                         break;
                     default:
-                        System.out.println("invalid option");
+                        System.out.println("INVALID OPTION");
                         break;
                 }
 
@@ -704,7 +682,6 @@ public class Glen_James_UserInfoSystem {
                 System.out.println("INVALID OPTION");
                 s.nextLine();
             }
-
         }
     }
 }
